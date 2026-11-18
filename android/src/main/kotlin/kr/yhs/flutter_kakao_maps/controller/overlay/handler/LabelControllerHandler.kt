@@ -75,7 +75,7 @@ interface LabelControllerHandler {
       "changePoiVisible" -> {
         val visible = arguments["visible"]?.asBoolean()!!
         val autoMove = arguments["autoMove"]?.asBoolean()
-        val duration = arguments["duration"]?.asInt()
+        val duration = (arguments["duration"] as Number?)?.toInt()
         changePoiVisible(poi!!, visible, autoMove, duration, result::success)
       }
       "changePoiStyle" -> {
@@ -96,19 +96,19 @@ interface LabelControllerHandler {
       }
       "movePoi" -> {
         val position = arguments.asLatLng()
-        val duration = arguments["duration"]?.asInt()
-        movePoi(poi!!, position, duration, result::success)
+        val millis = arguments["millis"]?.asInt()
+        movePoi(poi!!, position, millis, result::success)
       }
       "rotatePoi" -> {
         val angle = arguments["angle"]?.asFloat()!!
-        val duration = arguments["duration"]?.asInt()
-        rotatePoi(poi!!, angle, duration, result::success)
+        val millis = arguments["millis"]?.asInt()
+        rotatePoi(poi!!, angle, millis, result::success)
       }
       "scalePoi" -> {
         val x = arguments["x"]?.asFloat()!!
         val y = arguments["y"]?.asFloat()!!
-        val duration = arguments["duration"]?.asInt()
-        scalePoi(poi!!, x, y, duration, result::success)
+        val millis = arguments["millis"]?.asInt()
+        scalePoi(poi!!, x, y, millis, result::success)
       }
       "rankPoi" -> {
         val rank = arguments["rank"]?.asLong()!!
