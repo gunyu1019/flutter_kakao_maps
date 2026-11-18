@@ -45,7 +45,7 @@ mixin WebLabelControllerHandler {
           poiId,
           arguments["visible"],
           autoMove: arguments["autoMove"],
-          duration: arguments["millis"],
+          duration: arguments["duration"],
         );
         break;
       case "changePoiStyle":
@@ -73,11 +73,11 @@ mixin WebLabelControllerHandler {
         await movePoi(
           poiId,
           LatLng.fromMessageable(arguments),
-          arguments["millis"],
+          arguments["duration"],
         );
         break;
       case "rotatePoi":
-        await rotatePoi(poiId, arguments["angle"], arguments["millis"]);
+        await rotatePoi(poiId, arguments["angle"], arguments["duration"]);
         break;
       case "rankPoi":
         await rankPoi(poiId, arguments["rank"]);
@@ -201,11 +201,11 @@ mixin WebLabelControllerHandler {
     bool transition = false,
   ]);
 
-  Future<void> movePoi(String poiId, LatLng position, [double? millis]);
+  Future<void> movePoi(String poiId, LatLng position, [int? duration]);
 
-  Future<void> rotatePoi(String poiId, double angle, [double? millis]);
+  Future<void> rotatePoi(String poiId, double angle, [int? duration]);
 
-  // Future<void> _scalePoi(String poiId, double x, double y, [double? millis]);
+  // Future<void> _scalePoi(String poiId, double x, double y, [int? duration]);
 
   Future<void> rankPoi(String poiId, int rank);
 

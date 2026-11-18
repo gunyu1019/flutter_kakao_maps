@@ -167,8 +167,8 @@ class LabelController extends BaseLabelController {
     });
   }
 
-  Future<void> _movePoi(String poiId, LatLng position, [int? millis]) async {
-    final payload = {"poiId": poiId, "millis": millis};
+  Future<void> _movePoi(String poiId, LatLng position, [int? duration]) async {
+    final payload = {"poiId": poiId, "duration": duration};
     payload.addAll(position.toMessageable());
     await _invokeMethod("movePoi", payload);
   }
@@ -176,7 +176,7 @@ class LabelController extends BaseLabelController {
   Future<void> _movePathPoi(
     String poiId,
     List<LatLng> path,
-    int millis, {
+    int duration, {
     double? baseRadian,
     double cornerRadius = 40.0,
     double jumpThreshold = 200.0,
@@ -184,7 +184,7 @@ class LabelController extends BaseLabelController {
     final payload = {
       "poiId": poiId,
       "path": path.map((e) => e.toMessageable()).toList(),
-      "millis": millis,
+      "duration": duration,
       "baseRadian": baseRadian,
       "cornerRadius": cornerRadius,
       "jumpThreshold": jumpThreshold,
@@ -192,11 +192,11 @@ class LabelController extends BaseLabelController {
     await _invokeMethod("movePathPoi", payload);
   }
 
-  Future<void> _rotatePoi(String poiId, double angle, [double? millis]) async {
+  Future<void> _rotatePoi(String poiId, double angle, [int? duration]) async {
     await _invokeMethod("rotatePoi", {
       "poiId": poiId,
       "angle": angle,
-      "millis": millis,
+      "duration": duration,
     });
   }
 
@@ -204,13 +204,13 @@ class LabelController extends BaseLabelController {
     String poiId,
     double x,
     double y, [
-    double? millis,
+    int? duration,
   ]) async {
     await _invokeMethod("scalePoi", {
       "poiId": poiId,
       "x": x,
       "y": y,
-      "millis": millis,
+      "duration": duration,
     });
   }
 

@@ -205,7 +205,7 @@ object LabelTypeConverter {
           rawPayload["path"]!!.asList<Map<String, Any>>().map { e -> e.asLatLng() }.toList()
         )
         .apply {
-          rawPayload["millis"]!!.asInt().let(::setDuration)
+          rawPayload["duration"]!!.asInt().let(::setDuration)
           rawPayload["baseRadian"]?.asFloat()?.let(::setBaseRadian)
           rawPayload["cornerRadius"]?.asFloat()?.let(::setCornerRadius)
           rawPayload["jumpThreshold"]?.asFloat()?.let(::setJumpThreshold)
