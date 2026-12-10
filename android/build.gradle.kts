@@ -3,13 +3,13 @@ group = "kr.yhs.flutter_kakao_maps"
 version = "1.0-SNAPSHOT"
 
 buildscript {
-  val kotlinVersion = "1.9.25"
+  val kotlinVersion = "2.3.20"
   repositories {
     google()
     mavenCentral()
   }
   dependencies {
-    classpath("com.android.tools.build:gradle:8.5.2")
+    classpath("com.android.tools.build:gradle:9.0.1")
     classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
   }
 }
@@ -22,11 +22,9 @@ rootProject.allprojects {
   }
 }
 
-apply(plugin = "com.android.library")
+plugins { id("com.android.library") }
 
-apply(plugin = "kotlin-android")
-
-configure<com.android.build.gradle.LibraryExtension> {
+android {
   namespace = "kr.yhs.flutter_kakao_maps"
   compileSdk = 34
 
@@ -35,14 +33,12 @@ configure<com.android.build.gradle.LibraryExtension> {
     targetCompatibility = JavaVersion.VERSION_1_8
   }
 
-  sourceSets { named("main") { java.srcDirs("src/main/kotlin") } }
+  sourceSets { getByName("main") { java.srcDirs("src/main/kotlin") } }
 
   defaultConfig { minSdk = 23 }
 }
 
-tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-  kotlinOptions { jvmTarget = "1.8" }
-}
+kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8 } }
 
 dependencies {
   "implementation"("com.kakao.maps.open:android:2.15.2")
