@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kakao_map_sdk/kakao_map_sdk.dart';
 
@@ -119,8 +119,9 @@ void main() {
     (tester) async {
       final mapKey = GlobalKey();
       await tester.pumpWidget(
-        MaterialApp(
-          home: Center(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
             child: SizedBox(key: mapKey, width: 200, height: 100),
           ),
         ),
@@ -147,8 +148,9 @@ void main() {
   ) async {
     final mapKey = GlobalKey();
     await tester.pumpWidget(
-      MaterialApp(
-        home: Center(
+      Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(
           child: SizedBox(key: mapKey, width: 200, height: 100),
         ),
       ),
