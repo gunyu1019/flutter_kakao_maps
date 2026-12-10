@@ -96,19 +96,19 @@ interface LabelControllerHandler {
       }
       "movePoi" -> {
         val position = arguments.asLatLng()
-        val millis = arguments["millis"]?.asInt()
-        movePoi(poi!!, position, millis, result::success)
+        val duration = (arguments["duration"] as Number?)?.toInt()
+        movePoi(poi!!, position, duration, result::success)
       }
       "rotatePoi" -> {
         val angle = arguments["angle"]?.asFloat()!!
-        val millis = arguments["millis"]?.asInt()
-        rotatePoi(poi!!, angle, millis, result::success)
+        val duration = (arguments["duration"] as Number?)?.toInt()
+        rotatePoi(poi!!, angle, duration, result::success)
       }
       "scalePoi" -> {
         val x = arguments["x"]?.asFloat()!!
         val y = arguments["y"]?.asFloat()!!
-        val millis = arguments["millis"]?.asInt()
-        scalePoi(poi!!, x, y, millis, result::success)
+        val duration = (arguments["duration"] as Number?)?.toInt()
+        scalePoi(poi!!, x, y, duration, result::success)
       }
       "rankPoi" -> {
         val rank = arguments["rank"]?.asLong()!!
