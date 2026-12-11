@@ -1,4 +1,14 @@
-## Unreleased
+## 1.3.2
+> **Note:**
+> Raising the minimum supported SDK to Flutter 3.44 / Dart 3.12 and migrating the Android build to built-in Kotlin ([#75](https://github.com/gunyu1019/flutter_kakao_maps/issues/75)) will be applied from v1.4.0.
+
+* **Change the animation duration of `Poi.rotate()` and `Poi.scale()` from `double?` to `int?` to match `Poi.move()`.**
+  * Callers that pass a `double` (e.g. `poi.rotate(90, 500.0)`) must pass an `int` instead.
+  * Rename the `millis` key of the POI animation method-channel payloads (`movePoi`, `rotatePoi`, `scalePoi` and `movePathPoi`) to `duration` on Dart, Android, iOS and Web. The public `millis` parameter names are unchanged.
+* Replace the `material.dart` import of the plugin library with `widgets.dart` and use `Color` literals instead of `Colors.black` for default colors. The default color values are unchanged.
+* [Fix] (Android) Read POI animation durations as `Number` instead of `Int`, so a floating-point value no longer throws a cast error. ([#73](https://github.com/gunyu1019/flutter_kakao_maps/pull/73))
+* [Fix] (Android) Read the `Poi.show()` duration from the `duration` argument that Dart sends, so it is no longer ignored when `autoMove` is set.
+* [Fix] (iOS) Keep the current zoom level when a `CameraUpdate` is created without a zoom level, as Android and Web do, instead of passing the Dart placeholder value `-1` to the SDK.
 * [Fix] (iOS) Avoid sending `onMapDestroy` after the Flutter engine has stopped, while preserving the callback for normal map removal and explicit `finish()` calls.
 
 ## 1.3.1
