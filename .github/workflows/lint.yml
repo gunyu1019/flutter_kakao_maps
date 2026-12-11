@@ -45,7 +45,7 @@ jobs:
           /usr/bin/git clone https://github.com/nicklockwood/SwiftFormat.git swiftformat -b main
       - name: Verify swift code for lint with SwiftFormat.
         run: |
-          swiftformat/CommandLineTool/swiftformat --lint ./ios ./example/ios --reporter github-actions-log
+          swiftformat/CommandLineTool/format.sh --lint ./ios ./example/ios --reporter github-actions-log
   lint_kotlin:
     env:
       ktkmt-version: 0.54
