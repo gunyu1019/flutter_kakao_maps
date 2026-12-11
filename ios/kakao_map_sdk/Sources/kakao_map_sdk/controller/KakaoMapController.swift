@@ -6,6 +6,7 @@ class KakaoMapController: KakaoMapControllerSender, KakaoMapControllerHandler {
     private let overlayChannel: FlutterMethodChannel
     private let mapController: KMController
     private weak var flutterEngine: FlutterEngine?
+    private let tracksEngineLifecycle: Bool
 
     private weak var lateinitKakaoMap: KakaoMap?
 
@@ -35,6 +36,7 @@ class KakaoMapController: KakaoMapControllerSender, KakaoMapControllerHandler {
         self.overlayChannel = overlayChannel
         self.mapController = mapController
         self.flutterEngine = flutterEngine
+        tracksEngineLifecycle = flutterEngine != nil
 
         cameraListener = CameraListener(channel: self.channel)
         mapClickListener = MapClickListener(channel: self.channel)
@@ -249,7 +251,7 @@ class KakaoMapController: KakaoMapControllerSender, KakaoMapControllerHandler {
         // destroyContext clears isolateId before releasing platform views. The engine object
         // may still exist, but sending a message through its channel would assert.
         // A running engine must still receive this event when only the map view is removed.
-        guard flutterEngine?.isolateId != nil else { return }
+        guard !tracksEngineLifecycle || flutterEngine?.isolateId != nil else { return }
         channel.invokeMethod("onMapDestroy", arguments: nil)
     }
 

@@ -70,6 +70,15 @@ final class RunnerTests: XCTestCase {
         XCTAssertTrue(messenger.methods.isEmpty)
     }
 
+    func testUnresolvedEngineStillReceivesNotification() {
+        let messenger = RecordingMessenger()
+        let controller = makeController(engine: nil, messenger: messenger)
+
+        controller.onMapDestroy()
+
+        XCTAssertEqual(messenger.methods, ["onMapDestroy"])
+    }
+
     func testRunningHeadlessEngineStillReceivesNotification() {
         let engine = TestFlutterEngine(name: "headless")
         XCTAssertNil(engine.viewController)
