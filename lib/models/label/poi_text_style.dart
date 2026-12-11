@@ -30,12 +30,12 @@ class PoiTextStyle with KMessageable {
   const PoiTextStyle({
     this.aspectRatio = 1.0,
     this.characterSpace = 0,
-    this.color = Colors.black,
+    this.color = const Color(0xFF000000),
     this.font = "",
     this.lineSpace = 1.0,
     this.size = 24,
     this.stroke = 0,
-    this.strokeColor = Colors.black,
+    this.strokeColor = const Color(0xFF000000),
   });
 
   @override

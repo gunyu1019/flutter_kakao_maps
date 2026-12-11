@@ -11,7 +11,7 @@ class WebDimScreenController with WebDimScreenControllerHandler {
   WebPolygon? _element;
   WebPolygonOption? _option;
 
-  // 기본값: 반투명 검정(Colors.black.withAlpha(128))에 대응되는 값입니다.
+  // 기본값: 반투명 검정(Color(0x80000000))에 대응되는 값입니다.
   String _colorCode = "#000000";
   double _fillOpacity = 128 / 255;
   double _fillRed = 0;

@@ -212,11 +212,11 @@ class Poi with BadgeablePoi {
 
   /// [Poi]를 주어진 [angle]에 따라 회전합니다.
   /// [millis] 매개변수를 설정하면 설정된 밀리초 이내로 회전하는 애니메이션을 적용합니다.
-  Future<void> rotate(double angle, [double? millis]) async {
+  Future<void> rotate(double angle, [int? millis]) async {
     await _controller._rotatePoi(id, angle, millis);
   }
 
-  Future<void> scale(double x, double y, [double? millis]) async {
+  Future<void> scale(double x, double y, [int? millis]) async {
     await _controller._scalePoi(id, x, y, millis);
   }
 

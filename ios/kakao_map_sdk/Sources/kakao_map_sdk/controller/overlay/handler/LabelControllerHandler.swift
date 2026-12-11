@@ -176,12 +176,12 @@ extension LabelControllerHandler {
         case "movePoi":
             guard let poi = requirePoi() else { return }
             let position = MapPoint(payload: arguments!)
-            let duration = castSafty(arguments!["millis"], caster: asUInt)
+            let duration = castSafty(arguments!["duration"], caster: asUInt)
             movePoi(poi: poi, position: position, duration: duration, onSuccess: result)
         case "rotatePoi":
             guard let poi = requirePoi() else { return }
             let angle = asDouble(arguments!["angle"]!)
-            let duration = castSafty(arguments!["millis"], caster: asUInt)
+            let duration = castSafty(arguments!["duration"], caster: asUInt)
             rotatePoi(poi: poi, angle: angle, duration: duration, onSuccess: result)
         case "rankPoi":
             guard let poi = requirePoi() else { return }
@@ -319,7 +319,7 @@ extension LabelControllerHandler {
             movePathPoi(
                 poi: poi,
                 path: path,
-                duration: asUInt(arguments!["millis"]!),
+                duration: asUInt(arguments!["duration"]!),
                 baseRadian: castSafty(arguments?["baseRadian"], caster: asFloat),
                 cornerRadius: asFloat(arguments!["cornerRadius"]!),
                 jumpThreshold: asFloat(arguments!["jumpThreshold"]!),

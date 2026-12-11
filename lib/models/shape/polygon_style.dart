@@ -37,7 +37,7 @@ class PolygonStyle with KMessageable {
     this.color, {
     String? id,
     this.strokeWidth = .0,
-    this.strokeColor = Colors.black,
+    this.strokeColor = const Color(0xFF000000),
     this.zoomLevel = 0,
   })  : _id = id,
         _isSecondaryStyle = false;
@@ -46,7 +46,7 @@ class PolygonStyle with KMessageable {
     this.color, {
     String? id,
     this.strokeWidth = .0,
-    this.strokeColor = Colors.black,
+    this.strokeColor = const Color(0xFF000000),
     this.zoomLevel = 0,
   })  : _id = id,
         _isSecondaryStyle = true;

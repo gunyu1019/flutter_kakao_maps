@@ -4,7 +4,7 @@ library;
 import 'dart:ui_web' as ui_web;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kakao_map_sdk/kakao_map_sdk.dart';
@@ -28,8 +28,9 @@ void main() {
   });
 
   Widget wrapApp(Widget child) {
-    return MaterialApp(
-      home: Scaffold(body: SizedBox.expand(child: child)),
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: SizedBox.expand(child: child),
     );
   }
 

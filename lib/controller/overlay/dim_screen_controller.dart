@@ -20,7 +20,7 @@ class DimScreenController extends BaseShapeController {
 
   /// DimScreen의 색상입니다.
   Color get color => _color;
-  Color _color = Colors.black.withAlpha(128);
+  Color _color = const Color(0x80000000);
 
   /// 지도에 DimScreen 덮을 범위입니다.
   DimScreenCover get cover => _cover;

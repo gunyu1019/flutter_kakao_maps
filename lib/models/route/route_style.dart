@@ -34,7 +34,7 @@ class RouteStyle with KMessageable {
     this.color,
     this.lineWidth, {
     String? id,
-    this.strokeColor = Colors.black,
+    this.strokeColor = const Color(0xFF000000),
     this.strokeWidth = 0,
     this.pattern,
     this.zoomLevel = 0,
@@ -44,16 +44,16 @@ class RouteStyle with KMessageable {
   RouteStyle.withPattern(this.pattern, {String? id, this.zoomLevel = 0})
       : _id = id,
         _isSecondaryStyle = false,
-        color = Colors.black,
+        color = const Color(0xFF000000),
         lineWidth = 0,
-        strokeColor = Colors.black,
+        strokeColor = const Color(0xFF000000),
         strokeWidth = 0;
 
   RouteStyle._(
     this.color,
     this.lineWidth, {
     String? id,
-    this.strokeColor = Colors.black,
+    this.strokeColor = const Color(0xFF000000),
     this.strokeWidth = 0,
     this.pattern,
     this.zoomLevel = 0,

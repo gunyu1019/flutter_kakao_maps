@@ -139,14 +139,14 @@ class WebLabelController with WebLabelControllerHandler {
   }
 
   @override
-  Future<void> movePoi(String poiId, LatLng position, [double? millis]) async {
+  Future<void> movePoi(String poiId, LatLng position, [int? duration]) async {
     _webPoi[poiId]?.setPosition(WebLatLng.fromLatLng(position));
     manager._onPoiMove(_webPoi[poiId]!, position);
     manager._dimScreenLayer._syncLabelElement(_webPoi[poiId]!);
   }
 
   @override
-  Future<void> rotatePoi(String poiId, double angle, [double? millis]) async {
+  Future<void> rotatePoi(String poiId, double angle, [int? duration]) async {
     final element = _webPoi[poiId]?.getContent() as web.HTMLElement;
     element.style.rotate = "${angle.toInt()}deg";
     _webPoi[poiId]?.setContent(element);
