@@ -60,6 +60,7 @@ jobs:
     name: Update dependency
     runs-on: ubuntu-latest
     needs: [check_latest_version_android, check_latest_version_ios]
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     outputs:
       current_android_version: ${{ steps.update_dependency_version_of_android.outputs.version }}
       current_ios_version: ${{ steps.update_dependency_version_of_ios.outputs.version }}
@@ -117,6 +118,7 @@ jobs:
 
           if [ -n "$LATEST_IOS_VERSION" ] && [ "$LATEST_IOS_VERSION" != "$CURRENT_IOS_VERSION" ]; then
             sed -i -E "s/'KakaoMapsSDK', '[0-9]+\.[0-9]+\.[0-9]+'/'KakaoMapsSDK', '$LATEST_IOS_VERSION'/g" ios/kakao_map_sdk.podspec
+            sed -i -E "s/from: \"[0-9]+\.[0-9]+\.[0-9]+\"/from: \"$LATEST_IOS_VERSION\"/" ios/kakao_map_sdk/Package.swift
             git commit -am "[Feat] Bump iOS Kakao Map SDK version to $LATEST_IOS_VERSION"
           fi
 
