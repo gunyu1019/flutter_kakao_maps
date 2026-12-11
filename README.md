@@ -348,6 +348,7 @@ Web 구현은 Kakao Maps JavaScript SDK가 제공하는 기능 안에서 네이�
 ## 9. Collaboration / Report Issue
 
 기능 개선이나 버그 수정은 Pull Request로 제안할 수 있습니다. 변경 사항에는 적용 대상 플랫폼과 검증 방법을 함께 작성하고, 가능하면 관련 테스트를 포함해 주세요.
+개발 환경 설정, 커밋 규칙, 테스트와 PR 제출 방법은 [기여 가이드](CONTRIBUTING.md)를 참고해 주세요.
 
 패키지 사용 중 문제가 발생했다면 [Issue tracker](https://github.com/gunyu1019/flutter_kakao_maps/issues)에 양식을 준수하여 등록해주십시요.
 

@@ -34,19 +34,28 @@ Kakao Maps SDK의 관련 문서나 API가 있다면 링크를 함께 첨부하�
 
 ### 개발 도구
 
-패키지의 최소 SDK 제약과 예제 앱 · CI의 개발 환경은 서로 다릅니다.
+Flutter와 Dart는 [pubspec.yaml](pubspec.yaml)의 제약을 만족하면 됩니다.
 
-| 구분 | 현재 설정 | 기준 파일 |
-| --- | --- | --- |
-| 패키지 | Dart `^3.5.3`, Flutter `>=3.3.0` | [pubspec.yaml](pubspec.yaml) |
-| 예제 앱 | Dart `^3.9.0`, Flutter `>=3.27.0` | [example/pubspec.yaml](example/pubspec.yaml) |
-| CI | Flutter `3.47.2`, Dart 린트 작업의 SDK `3.13.2` | [lint.yml](.github/workflows/lint.yml), [test.yml](.github/workflows/test.yml) |
+| 항목          | Android                                              | iOS                                                                                                  |
+|-------------|------------------------------------------------------|------------------------------------------------------------------------------------------------------|
+| 개발 도구       | Android SDK(Android Studio), JDK 17                  | macOS, Xcode 15 이상                                                                                   |
+| 최소 지원 OS    | API 23 (Android 6.0)                                 | iOS 13                                                                                               |
+| 그래픽 / 빌드 요구 | OpenGL ES 2.0 이상, `compileSdk 34`                    | Swift 5.9 이상                                                                                         |
+| 지원 아키텍처     | `armeabi-v7a`, `arm64-v8a` (`x86`, `x86_64` 미지원)     | 제한 없음                                                                                                |
+| 의존성 관리      | Gradle                                               | Swift Package Manager, CocoaPods                                                                     |
+| 기준 파일       | [android/build.gradle.kts](android/build.gradle.kts) | [Package.swift](ios/kakao_map_sdk/Package.swift), [kakao_map_sdk.podspec](ios/kakao_map_sdk.podspec) |
 
-개발과 검증에는 CI와 동일한 Flutter 버전을 사용하는 것을 권장합니다. 설정이 변경된 경우 위 기준 파일의 값을 우선합니다.
+Web은 Chrome 등 Flutter Web을 지원하는 브라우저가 필요하고, 실험적 지원이라 네이티브와 기능 차이가 있습니다. 
+자세한 내용은 [플랫폼 지원 범위](doc/gitbook/getting_started/platform-support.md)를 참고하시면 됩니다.
 
-- **Android**: Android SDK와 JDK 17을 준비합니다. 네이티브 지도는 API 23 이상, OpenGL ES 2.0 이상이 필요하며 `armeabi-v7a` · `arm64-v8a`를 지원합니다. 실제 지도 검증에는 ARM 기기 또는 ARM 시스템 이미지의 에뮬레이터를 사용합니다.
-- **iOS**: macOS와 Xcode가 필요합니다. 패키지의 최소 버전은 iOS 13이지만, 현재 예제 앱의 deployment target은 iOS 15입니다. 예제 앱은 Swift Package Manager로 구성되어 있습니다.
-- **Web**: Chrome 등 Flutter Web 지원 브라우저가 필요합니다. Web은 실험적 지원이며 네이티브와 기능 차이가 있습니다. [플랫폼 지원 범위](doc/gitbook/getting_started/platform-support.md)를 확인해 주세요.
+#### GitHub Codespaces
+
+저장소에 [.devcontainer](.devcontainer)가 있어 Github Codespaces에서 바로 개발 환경을 만들 수 있습니다. 
+Fork한 저장소 페이지에서 Code → Codespaces → Create codespace를 선택하세요.
+
+컨테이너에는 Flutter, JDK, Gradle, Android SDK와 VS Code 확장(Dart·Flutter, Kotlin, Gradle, Swift)이 들어 있습니다. 
+생성 후에 `flutter pub get`과 `.env` 작성은 직접 하셔야 됩니다. 
+지도를 실제로 띄워 보는 확인은 에뮬레이터나 기기가 있는 로컬 환경에서 하시는 것을 권장드립니다.
 
 ### 저장소 준비
 
@@ -65,7 +74,7 @@ flutter pub get
 기존 이력에서는 `feature/...`, `bugfix/...`, `hotfix/...` 등의 작업 브랜치를 사용합니다. 
 목적을 알 수 있는 이름을 권장합니다.
 
-### 예제 앱 인증과 실행
+### 예제 앱 실행
 
 예제 앱과 네이티브 통합 테스트는 `example/assets/config/.env`의 값을 읽습니다. 
 해당 디렉터리와 파일을 만들고 본인의 **네이티브 앱 키**를 설정해 주세요.
@@ -89,29 +98,27 @@ flutter run -d <device-id>
 
 `example/pubspec.yaml`은 루트 패키지를 `path: ../`로 참조하므로 로컬 수정 사항을 바로 확인할 수 있습니다.
 
-Web에서 실제 지도를 실행하려면 `example/web/index.html`의 SDK 스크립트에 본인의 **JavaScript 키**를 설정하고 로컬 실행 주소를 허용 도메인으로 등록합니다. `.env`의 네이티브 키만으로 Web 지도가 인증되지는 않습니다.
+Web에서 실제 지도를 실행하려면 `example/web/index.html`의 SDK 스크립트에 본인의 **JavaScript 키**를 설정하고 로컬 실행 주소를 허용 도메인으로 등록합니다. 
+`.env`의 네이티브 키만으로 Web 지도가 인증되지는 않습니다.
 
 ```bash
 # example/ 디렉터리에서 실행
 flutter run -d chrome --web-port 8080
 ```
 
-`.env`는 Git에서 제외됩니다. 로컬 검증을 위해 변경한 앱 키, 도메인, 서명 설정은 PR에 포함하지 않도록 diff를 확인해 주세요.
-
 ## 4. 프로젝트 구조
 
-| 경로 | 역할                                    |
-| --- |---------------------------------------|
-| `lib/kakao_map_sdk.dart` | 공통 Dart 라이브러리 진입점과 `part` 선언          |
-| `lib/controller/`, `lib/controller/overlay/` | 지도 · 오버레이 API와 플랫폼 호출                 |
+| 경로                                                               | 역할                                    |
+|------------------------------------------------------------------|---------------------------------------|
+| `lib/kakao_map_sdk.dart`                                         | 공통 Dart 라이브러리 진입점과 `part` 선언          |
+| `lib/controller/`, `lib/controller/overlay/`                     | 지도 · 오버레이 API와 플랫폼 호출                 |
 | `lib/models/`, `lib/channel/`, `lib/initializer/`, `lib/widget/` | 모델, 채널 정의, SDK 초기화, 지도 위젯             |
-| `android/src/main/kotlin/kr/yhs/flutter_kakao_maps/` | Android 구현: 컨트롤러, 핸들러, 변환기, 뷰         |
-| `ios/kakao_map_sdk/Sources/kakao_map_sdk/` | iOS 구현: 컨트롤러, 핸들러, 변환기, 뷰             |
-| `lib/web/` | JavaScript SDK 연동과 Web 전용 렌더링 · 수명 관리 |
-| `test/` | 직렬화 · 채널 mock · 위젯 · 브라우저 테스트         |
-| `example/`, `example/integration_test/` | 실행 예제와 네이티브 통합 테스트                    |
-| `doc/gitbook/` | 사용 문서와 플랫폼 지원 안내                      |
-| `.github/workflows/` | 린트, 테스트, 배포, 의존성 점검                   |
+| `android/src/main/kotlin/kr/yhs/flutter_kakao_maps/`             | Android 구현: 컨트롤러, 핸들러, 변환기, 뷰         |
+| `ios/kakao_map_sdk/Sources/kakao_map_sdk/`                       | iOS 구현: 컨트롤러, 핸들러, 변환기, 뷰             |
+| `lib/web/`                                                       | JavaScript SDK 연동과 Web 전용 렌더링 · 수명 관리 |
+| `test/`                                                          | 직렬화 · 채널 mock · 위젯 · 브라우저 테스트         |
+| `doc/gitbook/`                                                   | 사용 문서와 플랫폼 지원 안내                      |
+| `.github/workflows/`                                             | 린트, 테스트, 배포, 의존성 점검                   |
 
 공통 Dart 코드는 `lib/kakao_map_sdk.dart`, Web 코드는 `lib/web/kakao_map_sdk_web.dart`를 중심으로 `part` · `part of` 구조를 사용합니다. 
 파일을 추가할 때 관련 라이브러리 선언도 확인해 주세요.
@@ -172,15 +179,15 @@ flutter test
 테스트 파일을 수정했다면 해당 파일에도 포맷을 적용해 주세요. Kotlin · Swift 수정 시에는 [lint.yml](.github/workflows/lint.yml)의 도구와 옵션으로 해당 언어의 검사도 실행합니다.
 
 ### 변경에 맞는 테스트
-
-| 변경 대상        | 확인할 내용과 기존 테스트 |
-|--------------| --- |
-| 모델 · 직렬화     | payload, 기본값, 복사 시 필드 보존: [serialization_test.dart](test/serialization_test.dart) |
-| 지도 · 오버레이 호출 | 메서드명, 인수, 반환값: [controller_mocking_test.dart](test/controller_mocking_test.dart), [overlay_mocking_test.dart](test/overlay_mocking_test.dart) |
-| 이벤트 · 오류     | 플랫폼별 이벤트와 오류 매핑: [controller_handler_test.dart](test/controller_handler_test.dart) |
-| 초기화 · 플랫폼 분기 | 타깃 플랫폼별 동작: [sdk_initializer_mocking_test.dart](test/sdk_initializer_mocking_test.dart) |
-| 위젯 · Web 표시  | [kakao_map_widget_test.dart](test/kakao_map_widget_test.dart), [kakao_map_widget_web_test.dart](test/kakao_map_widget_web_test.dart) |
-| 네이티브 지도 연동   | 실제 SDK 호출: [app_test.dart](example/integration_test/app_test.dart) |
+| 변경 기능        | 파일명                                                                                                                            |
+|--------------|--------------------------------------------------------------------------------------------------------------------------------|
+| 모델 · 직렬화     | [serialization_test.dart](test/serialization_test.dart)                                                                        |
+| 지도 · 오버레이 호출 | [controller_mocking_test.dart](test/controller_mocking_test.dart), [overlay_mocking_test.dart](test/overlay_mocking_test.dart) |
+| 이벤트 · 오류     | [controller_handler_test.dart](test/controller_handler_test.dart)                                                              |
+| 초기화 · 플랫폼 분기 | [sdk_initializer_mocking_test.dart](test/sdk_initializer_mocking_test.dart)                                                    |
+| 위젯           | [kakao_map_widget_test.dart](test/kakao_map_widget_test.dart)                                                                  |
+| Web 위젯 · 도형  | [kakao_map_widget_web_test.dart](test/kakao_map_widget_web_test.dart)                                                          |
+| 네이티브 지도 연동   | [app_test.dart](example/integration_test/app_test.dart)                                                                        |                                                                   |
 
 버그 수정은 가능하면 수정 전 실패하고 수정 후 통과하는 회귀 테스트를 추가합니다. 
 플랫폼 분기 테스트는 실행 PC의 OS에만 의존하지 않도록 `debugDefaultTargetPlatformOverride` 등 기존 mock 방식을 참고하고, 변경한 전역 상태와 채널 핸들러는 테스트 후 복원해 주세요.
@@ -211,15 +218,19 @@ flutter build ios --simulator --debug
 flutter build web --release --wasm
 ```
 
-빌드는 실제 지도 동작 검증을 대신하지 않습니다. 지도 · 카메라 · 오버레이 변경은 가능한 기기에서 동작도 확인하고, 확인하지 못한 플랫폼과 이유를 PR에 적어주세요.
+빌드는 실제 지도 동작 검증을 대신하지 않습니다. 
+지도 · 카메라 · 오버레이 변경은 가능한 기기에서 동작도 확인하고, 확인하지 못한 플랫폼과 이유를 PR에 적어주세요.
 
 ### CI 실행 범위
 
-현재 [린트](.github/workflows/lint.yml)와 [테스트](.github/workflows/test.yml) 워크플로는 `main` 대상 PR과 `main` push에서 자동 실행됩니다. **`develop` 대상 PR에서는 이 검사들이 자동으로 실행되지 않습니다.** 로컬 검사 결과를 PR에 첨부하고, 필요한 CI 실행은 메인테이너와 조율해 주세요. iOS 통합 테스트에는 저장소 secret의 앱 키도 필요합니다.
+현재 [린트](.github/workflows/lint.yml)와 [테스트](.github/workflows/test.yml) 워크플로는 `main` 대상 PR과 `main` push에서 자동 실행됩니다. 
+**`develop` 대상 PR에서는 이 검사들이 자동으로 실행되지 않습니다.** 
+로컬 검사 결과를 PR에 첨부하고, 필요한 CI 실행은 메인테이너와 조율해 주세요.
+iOS 통합 테스트에는 Repository Secret의 앱 키도 필요합니다.
 
 ## 7. 커밋 메시지
 
-기존 커밋 이력의 `[Type] 설명` 형식을 권장합니다. 요약은 영어로 작성한 사례가 많으며, 변경 대상과 동작을 구체적으로 적습니다.
+기존 커밋 이력의 `[Type] 설명` 형식을 권장합니다. 가능한 영어로 작성하시는 것을 권장하며, 짧고 간략하게 변경 대상과 동작을 적습니다.
 
 ```text
 [Feat] Add mergeOverlappingHoles property to shape point models
@@ -228,22 +239,23 @@ flutter build web --release --wasm
 [Docs] Add documentation for merging overlapping holes in polygon shapes
 ```
 
-| Type | 용도                       |
-| --- |--------------------------|
-| `Feat` | 기능 추가 · 확장, SDK 의존성 업데이트 |
-| `Fix` | 버그 수정                    |
-| `Docs` | 사용 문서, API 주석, 변경 이력     |
-| `Test` | 테스트 추가 · 수정              |
-| `Refactor` | 코드 구조 개선                 |
+| Type         | 용도                       |
+|--------------|--------------------------|
+| `Feat`       | 기능 추가 · 확장, SDK 의존성 업데이트 |
+| `Fix`        | 버그 수정                    |
+| `Docs`       | 사용 문서, API 주석, 변경 이력     |
+| `Test`       | 테스트 추가 · 수정              |
+| `Refactor`   | 코드 구조 개선                 |
 | `Formatting` | 포맷 정리                    |
-| `CI` | GitHub Actions 등 자동화 설정  |
-| `Deploy` | 버전 변경과 배포 준비             |
+| `CI`         | GitHub Actions 등 자동화 설정  |
+| `Deploy`     | 버전 변경과 배포 준비             |
 
-관련 이슈가 있다면 기존 이력처럼 `[Fix] #번호 - 설명` 또는 설명 뒤의 `(#번호)`로 연결할 수 있습니다. 한 커밋에는 관련된 변경을 담고, 기능 · 버그 수정과 문서 · 테스트를 검토하기 쉽게 정리해 주세요.
+관련 이슈가 있다면 기존 이력처럼 `[Fix] #번호 - 설명` 또는 설명 뒤의 `(#번호)`로 연결할 수 있습니다. 
+한 커밋에는 관련된 변경을 담고, 기능 · 버그 수정과 문서 · 테스트를 검토하기 쉽게 정리해 주세요.
 
 ## 8. Pull Request 제출
 
-1. 최신 `upstream/develop`을 기준으로 작업했는지 확인합니다.
+1. 최신 `origin/develop`을 기준으로 작업했는지 확인합니다.
 2. 구현과 필요한 테스트 · 문서를 수정하고 관련 검사를 실행합니다.
 3. 본인의 Fork에 작업 브랜치를 push합니다.
 4. 원본 저장소 `gunyu1019/flutter_kakao_maps`의 **`develop` 브랜치**를 대상으로 PR을 만듭니다.
@@ -257,9 +269,12 @@ PR 제목에도 `[Fix] 설명`, `[Feat] 설명`처럼 변경 목적을 적는 �
 - **플랫폼 영향**: Android · iOS · Web별 적용 범위와 제한
 - **호환성**: 공개 API 변경 여부와 필요한 마이그레이션 방법
 
-템플릿의 Checklist는 해당하는 항목만 표시합니다. 버그 수정 · 기능 추가 · 호환성을 깨는 변경은 변경 유형을 나타내므로 모든 항목을 체크할 필요는 없습니다. 화면 변화가 있다면 스크린샷이나 영상을 첨부해 주세요.
+템플릿의 Checklist는 해당하는 항목만 표시합니다. 
+버그 수정 · 기능 추가 · 호환성을 깨는 변경은 변경 유형을 나타내므로 모든 항목을 체크할 필요는 없습니다. 화면 변화가 있다면 스크린샷이나 영상을 첨부해 주세요.
 
-버전 변경과 배포는 메인테이너와 조율합니다. 일반적인 기여에서 `pubspec.yaml`과 podspec의 **패키지 버전**을 임의로 올리거나 릴리스 태그를 만들 필요는 없습니다. 사용자에게 보이는 변경 사항은 PR에 설명하고 필요한 문서 · 변경 이력을 함께 정리해 주세요.
+버전 변경과 배포는 메인테이너와 조율합니다. 
+일반적인 기여에서 `pubspec.yaml`과 podspec의 **패키지 버전**을 임의로 올리거나 릴리스 태그를 만들 필요는 없습니다. 
+사용자에게 보이는 변경 사항은 PR에 설명하고 필요한 문서 · 변경 이력을 함께 정리해 주세요.
 
 ## 9. 라이선스와 민감한 정보
 
