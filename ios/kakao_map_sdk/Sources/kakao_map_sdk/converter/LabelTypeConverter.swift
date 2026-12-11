@@ -101,27 +101,19 @@ extension PoiStyle {
 extension PoiOptions {
     convenience init(payload: [String: Any]) {
         self.init(styleID: asString(payload["styleId"]!))
-        if let rank = payload["rank"] {
-            if !(rank is NSNull) {
-                self.rank = asInt(rank)
-            }
+        if let rank = payload["rank"], !(rank is NSNull) {
+            self.rank = asInt(rank)
         }
-        if let clickable = payload["clickable"] {
-            if !(clickable is NSNull) {
-                self.clickable = asBool(clickable)
-            }
+        if let clickable = payload["clickable"], !(clickable is NSNull) {
+            self.clickable = asBool(clickable)
         }
-        if let transformMethod = payload["transformMethod"] {
-            if !(transformMethod is NSNull) {
-                transformType = PoiTransformType(rawValue: asInt(transformMethod)) ?? PoiTransformType.default
-            }
+        if let transformMethod = payload["transformMethod"], !(transformMethod is NSNull) {
+            transformType = PoiTransformType(rawValue: asInt(transformMethod)) ?? PoiTransformType.default
         }
-        if let text = payload["text"] {
-            if !(text is NSNull) {
-                asString(text).components(separatedBy: "\n").enumerated().map {
-                    index, element in PoiText(text: element, styleIndex: UInt(index))
-                }.map(addText)
-            }
+        if let text = payload["text"], !(text is NSNull) {
+            asString(text).components(separatedBy: "\n").enumerated().map {
+                index, element in PoiText(text: element, styleIndex: UInt(index))
+            }.map(addText)
         }
     }
 }
@@ -185,20 +177,14 @@ extension WaveTextOptions {
             self.init(styleID: styleId)
         }
 
-        if let rank = payload["rank"] {
-            if !(rank is NSNull) {
-                self.rank = asUInt(rank)
-            }
+        if let rank = payload["rank"], !(rank is NSNull) {
+            self.rank = asUInt(rank)
         }
-        if let text = payload["text"] {
-            if !(text is NSNull) {
-                self.text = asString(text)
-            }
+        if let text = payload["text"], !(text is NSNull) {
+            self.text = asString(text)
         }
-        if let points = payload["position"] {
-            if !(points is NSNull) {
-                self.points = asArray(points, caster: { MapPoint(payload: asDict($0)) })
-            }
+        if let points = payload["position"], !(points is NSNull) {
+            self.points = asArray(points, caster: { MapPoint(payload: asDict($0)) })
         }
     }
 }
