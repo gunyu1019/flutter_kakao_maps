@@ -118,6 +118,7 @@ jobs:
 
           if [ -n "$LATEST_IOS_VERSION" ] && [ "$LATEST_IOS_VERSION" != "$CURRENT_IOS_VERSION" ]; then
             sed -i -E "s/'KakaoMapsSDK', '[0-9]+\.[0-9]+\.[0-9]+'/'KakaoMapsSDK', '$LATEST_IOS_VERSION'/g" ios/kakao_map_sdk.podspec
+            sed -i -E "s/from: \"[0-9]+\.[0-9]+\.[0-9]+\"/from: \"$LATEST_IOS_VERSION\"/" ios/kakao_map_sdk/Package.swift
             git commit -am "[Feat] Bump iOS Kakao Map SDK version to $LATEST_IOS_VERSION"
           fi
 
