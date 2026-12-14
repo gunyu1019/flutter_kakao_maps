@@ -41,3 +41,6 @@ artifact*
 engine_patches/
 example/android/engine_patch_repo/
 ktfmt.jar
+# act 로컬 시크릿과 CI 디버그 키스토어
+.secrets
+*.keystore

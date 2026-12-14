@@ -3,8 +3,6 @@ name: Flutter Tests
 on:
   workflow_dispatch:
   workflow_call:
-  push:
-    branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
 
@@ -59,3 +57,78 @@ jobs:
           export CI=true
           export GITHUB_ACTIONS=true
           flutter test integration_test/app_test.dart -d ${{ env.SIMULATOR_ID }}
+  android_integration_test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v6
+        with:
+          distribution: 'corretto'
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools emulator system-images;android-34;google_apis;arm64-v8a'
+          log-accepted-android-sdk-licenses: false
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          flutter-version: '3.47.2'
+      - name: Add secret key to .env file
+        working-directory: ./example
+        env:
+          KAKAO_API_KEY: ${{ secrets.KAKAO_API_KEY }}
+        run: |
+          mkdir -p assets/config/
+          echo "KAKAO_API_KEY=$KAKAO_API_KEY" >> assets/config/.env
+      - name: Install dependencies
+        working-directory: ./example
+        run: flutter pub get
+      - name: Restore Android debug keystore
+        env:
+          ANDROID_DEBUG_KEY: ${{ secrets.ANDROID_DEBUG_KEY }}
+        run: |
+          if [ -z "$ANDROID_DEBUG_KEY" ]; then
+            echo "::warning::ANDROID_DEBUG_KEY 시크릿이 없어 임시 디버그 키로 빌드합니다. 지도 인증에 실패할 수 있습니다."
+            exit 0
+          fi
+          KEYSTORE="$RUNNER_TEMP/debug.keystore"
+          if ! echo "$ANDROID_DEBUG_KEY" | base64 --decode > "$KEYSTORE" ||
+             ! keytool -list -keystore "$KEYSTORE" -storepass android -alias androiddebugkey > /dev/null; then
+            echo "::error::ANDROID_DEBUG_KEY 시크릿이 Base64로 인코딩한 디버그 키스토어가 아닙니다."
+            exit 1
+          fi
+          mkdir -p ~/.android
+          if [ -s ~/.android/debug.keystore ] && ! cmp -s "$KEYSTORE" ~/.android/debug.keystore; then
+            cp ~/.android/debug.keystore ~/.android/debug.keystore.bak-"$(date +%Y%m%d%H%M%S)"
+          fi
+          mv "$KEYSTORE" ~/.android/debug.keystore
+          echo "Key hash: $(keytool -exportcert -alias androiddebugkey -keystore ~/.android/debug.keystore -storepass android | openssl sha1 -binary | openssl base64)"
+      - name: Boot Android Emulator
+        timeout-minutes: 15
+        run: |
+          echo "no" | avdmanager create avd --force -n kakao_maps_arm64 \
+            -k "system-images;android-34;google_apis;arm64-v8a" -d pixel_6
+
+          nohup perl -MPOSIX -e 'POSIX::setsid(); exec @ARGV' -- \
+            "$ANDROID_HOME/emulator/emulator" -avd kakao_maps_arm64 -memory 4096 -cores 3 \
+            -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim \
+            > "$RUNNER_TEMP/emulator.log" 2>&1 &
+
+          adb wait-for-device
+          until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; do sleep 5; done
+          until adb logcat -d | grep -q "Finished processing BOOT_COMPLETED"; do sleep 5; done
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+
+          echo "EMULATOR_ID=emulator-5554" >> "$GITHUB_ENV"
+          flutter devices
+      - name: Run Android Integration Test
+        working-directory: ./example
+        timeout-minutes: 20
+        run: |
+          export CI=true
+          export GITHUB_ACTIONS=true
+          flutter test integration_test/app_test.dart -d "${{ env.EMULATOR_ID }}"
+      - name: Stop Android Emulator
+        run: adb -s "${{ env.EMULATOR_ID }}" emu kill || true
